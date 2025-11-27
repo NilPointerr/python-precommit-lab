@@ -1,0 +1,33 @@
+repos:
+  # -----------------------
+  # 1. Ruff - Lint + Format
+  # -----------------------
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: "v0.6.5"
+    hooks:
+      - id: ruff
+        args: ["--fix"]
+      - id: ruff-format
+
+  # -----------------------
+  # 2. Xenon - Local Hook (no Git repo available)
+  # -----------------------
+  - repo: local
+    hooks:
+      - id: xenon
+        name: Xenon Complexity Checker
+        entry: xenon
+        language: system
+        types: [python]
+        args: ["--max-absolute", "C", "--max-modules", "B", "--max-average", "B"]
+
+  # -----------------------
+  # 3. Basic sanity checks
+  # -----------------------
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
